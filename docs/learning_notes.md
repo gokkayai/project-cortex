@@ -23,3 +23,11 @@ All three models train on rows 0–8,987 and predict rows 8,988–11,983. The ma
 In standardized coordinates both classifiers use the score w·x + b. Logistic regression minimizes regularized log loss and the sigmoid converts its score into an estimated probability. The SVM minimizes regularized squared hinge loss, applying a penalty when the signed margin is below one. The notebook gives both equations. C controls the trade-off between data fit and regularization. Here C is fixed at 1 for both estimators.
 
 Training time includes fitting the clipping bounds, scaler and classifier. Prediction time is the median of three calls on the entire evaluation block, including transformation. A single fit time varies with hardware and load. Before proceeding, derive balanced accuracy from a confusion matrix and explain why a probability estimate and a margin score convey different information.
+
+## 3. Compare polynomial and RBF decision boundaries
+
+The polynomial kernel learns interactions among channels. The RBF uses distances, with gamma controlling the range of influence. Each model combines similarities to support vectors. See notebook 03 for the equations and the complete 12-candidate validation table.
+
+Inner validation selected polynomial degree 3, C=1, gamma=1/14 and RBF C=4, gamma=1/14. On the separate development assessment their balanced accuracies were 53.1% and 51.1%. Nonlinearity helped relative to the linear models on this block, but both kernels still mislabeled most open-eye samples. Predicting the block took about 0.16–0.17 seconds per kernel.
+
+Before proceeding, explain how an implicit feature map allows a classifier to express interactions without allocating explicit columns for each one, and why maximizing a validation score can overestimate performance on new blocks.
