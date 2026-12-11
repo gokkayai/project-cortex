@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+data/*.arff
+data/*.zip
+.agents/
+.aws/
+.codex/
