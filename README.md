@@ -34,3 +34,5 @@ Oliver Roesler's 117-second UCI EEG Eye State recording contains 14,980 ordered 
 Run `python -m experiments.linear` to regenerate the development baseline comparison. The executed linear-model notebook includes the objectives and confusion matrices.
 
 Run `python -m experiments.kernels` after the linear experiment to reproduce the chronological kernel search, comparison table and figure. The kernel notebook shows every candidate score.
+
+Run `python -m experiments.features` to compare nested training-ranked and random channel subsets. Exact channel names, seeds, confusion counts, timings and scores are recorded in `results/features.csv`.

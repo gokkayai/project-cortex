@@ -31,3 +31,13 @@ The polynomial kernel learns interactions among channels. The RBF uses distances
 Inner validation selected polynomial degree 3, C=1, gamma=1/14 and RBF C=4, gamma=1/14. On the separate development assessment their balanced accuracies were 53.1% and 51.1%. Nonlinearity helped relative to the linear models on this block, but both kernels still mislabeled most open-eye samples. Predicting the block took about 0.16–0.17 seconds per kernel.
 
 Before proceeding, explain how an implicit feature map allows a classifier to express interactions without allocating explicit columns for each one, and why maximizing a validation score can overestimate performance on new blocks.
+
+## 4. Vary channel count
+
+Within the training block, rank each channel by the absolute correlation between its amplitude ranks and the binary label. This is equivalent to absolute Spearman correlation for a binary target. Take prefixes of 2, 4 and 8 channels and compare them with three fixed random permutations. For 14 channels all orderings give the same set. Each model sees the same rows and channels for a given comparison.
+
+To isolate the subset comparison we use fixed settings, with C=1, polynomial degree 2 and gamma=1/k for k standardized channels. Gamma scales with dimension because typical squared distances grow with channel count. These diagnostic fits answer a different question from separately tuning every subset. A marginal ranking can overlook a channel whose main value comes from an interaction.
+
+AF3 and AF4 have a training-block Spearman correlation of 0.89. This suggests overlapping amplitude information. It cannot establish that either channel is dispensable in another session or in a nonlinear combination. Before proceeding, explain why a feature ranking that uses evaluation labels would leak information into the comparison.
+
+At eight channels the RBF ranged from 40.4% to 56.7% balanced accuracy across subsets. All 14 gave 52.7%. The ranked logistic model fell from 29.8% with four channels to 20.7% with eight. Neither more channels nor a stronger training association guaranteed better later performance.
