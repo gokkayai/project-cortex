@@ -15,3 +15,11 @@ Before proceeding, explain why 14,980 rows from one short recording provide much
 Use the first 60% for development training, the next 20% for development assessment and the final 20% for the chronological test. The last quarter of the development training block contains only closed eyes. Use the first half of each temporal training block for inner fitting and the second half for inner validation, and report class support. Keep the assessment and test separate. Select kernel settings by balanced accuracy. Fit amplitude clipping bounds (0.5th and 99.5th percentiles) and standardization on each fit partition to limit the influence of extreme readings.
 
 Hypotheses: nonlinear boundaries improve balanced accuracy, extra channels and observations help with diminishing returns, and random splitting gives higher scores because nearby observations share state and signal. Compare predeclared gaps of 0, 128 and 640 samples before the same final block. A gap changes the available training history, so include a same-size recent-history control. These are exploratory within-recording comparisons.
+
+## 2. Compare the majority rule and two linear objectives
+
+All three models train on rows 0–8,987 and predict rows 8,988–11,983. The majority flips between blocks. Predicting closed everywhere gives 31.5% accuracy and 50% balanced accuracy. Logistic regression and the linear SVM reach only 42.6% and 42.7% balanced accuracy. Inspect the confusion matrices to see how few open-eye rows either recovers.
+
+In standardized coordinates both classifiers use the score w·x + b. Logistic regression minimizes regularized log loss and the sigmoid converts its score into an estimated probability. The SVM minimizes regularized squared hinge loss, applying a penalty when the signed margin is below one. The notebook gives both equations. C controls the trade-off between data fit and regularization. Here C is fixed at 1 for both estimators.
+
+Training time includes fitting the clipping bounds, scaler and classifier. Prediction time is the median of three calls on the entire evaluation block, including transformation. A single fit time varies with hardware and load. Before proceeding, derive balanced accuracy from a confusion matrix and explain why a probability estimate and a margin score convey different information.

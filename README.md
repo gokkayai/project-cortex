@@ -30,3 +30,5 @@ The acquisition script verifies the original file against a SHA-256 digest. The 
 ## Data
 
 Oliver Roesler's 117-second UCI EEG Eye State recording contains 14,980 ordered observations, 14 channels and video-derived labels. Rows share a participant and session. [Dataset and license](https://doi.org/10.24432/C57G7J)
+
+Run `python -m experiments.linear` to regenerate the development baseline comparison. The executed linear-model notebook includes the objectives and confusion matrices.
