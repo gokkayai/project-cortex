@@ -61,3 +61,11 @@ To measure temporal proximity directly, assign each test row the label of the cl
 Of the random test rows, 96.46% are immediately adjacent to a training row. Copying the nearest training label gives 99.87% balanced accuracy. The chronological test contains 2,716 open and 280 closed observations. Its median distance to training is 1,498.5 rows, and the timestamp-only rule gives 50%.
 
 RBF balanced accuracy falls from 92.20% on the random test to 55.13% on the chronological test. Logistic regression changes from 61.80% to 58.99%. At a 640-row gap the polynomial SVM scores 43.57%, versus 51.65% for its equal-size no-gap control. At 128 rows logistic regression scores slightly higher with a gap. These comparisons support protocol sensitivity. The random and chronological tests contain different rows, and the few eye closures limit inference about other periods.
+
+## 7. Interpret a model comparison
+
+The final report uses balanced accuracy as the primary metric established in development. On the chronological test, logistic regression recovers 97.5% of closed-eye rows but only about 20.5% of open-eye rows. Their average is 59.0%. The RBF model recovers about 63.2% and 47.1%, respectively, and has the higher macro F1. Reporting the class counts makes this apparent disagreement between metrics intelligible.
+
+Before interpreting a future ENIGMA result, identify the unit of generalization, the time at which predictors become available, the cost of each error and the number of independent behavioral episodes. Explain which hypothesis a held-out score can test and what additional measurements a causal claim would require.
+
+The reproduction check used a fresh copy of the experiment source and the pinned environment. A rerun regenerated all eight modeling, tuning and split-audit CSVs and matched their non-timing columns. The three protocol regression checks passed. The online acquisition command was also exercised in an empty data directory.
