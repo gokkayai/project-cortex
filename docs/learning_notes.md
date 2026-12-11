@@ -41,3 +41,11 @@ To isolate the subset comparison we use fixed settings, with C=1, polynomial deg
 AF3 and AF4 have a training-block Spearman correlation of 0.89. This suggests overlapping amplitude information. It cannot establish that either channel is dispensable in another session or in a nonlinear combination. Before proceeding, explain why a feature ranking that uses evaluation labels would leak information into the comparison.
 
 At eight channels the RBF ranged from 40.4% to 56.7% balanced accuracy across subsets. All 14 gave 52.7%. The ranked logistic model fell from 29.8% with four channels to 20.7% with eight. Neither more channels nor a stronger training association guaranteed better later performance.
+
+## 5. Vary training history
+
+At each fraction take the earliest rows of the 8,988-row training block, keeping all 14 channels. Refit clipping bounds, scaling and fixed-setting estimators from scratch on each prefix. Each curve uses the same 2,996 later evaluation samples. The smallest prefix contains 216 open and 683 closed readings. It includes just two label transitions.
+
+A tenfold increase in rows also changes the mix of states, signal drift, the latest observed time and the number of transitions. This curve measures how well accumulated history predicts a later block. It cannot isolate the effect of adding independent observations. Before proceeding, explain why adding more rows can move the training distribution farther away from the assessment distribution.
+
+RBF led at 10% (75.7% balanced accuracy) and the linear SVM led at 25% (75.3%). Every model scored lower at 100% than at 10%. The linear SVM lost the least between those endpoints, about 13.6 percentage points. RBF fit time rose from about 0.009 s to 0.75 s, while logistic fit time rose from about 0.009 s to 0.026 s. Intermediate values show why the endpoints alone give an incomplete picture.

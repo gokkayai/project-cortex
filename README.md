@@ -36,3 +36,5 @@ Run `python -m experiments.linear` to regenerate the development baseline compar
 Run `python -m experiments.kernels` after the linear experiment to reproduce the chronological kernel search, comparison table and figure. The kernel notebook shows every candidate score.
 
 Run `python -m experiments.features` to compare nested training-ranked and random channel subsets. Exact channel names, seeds, confusion counts, timings and scores are recorded in `results/features.csv`.
+
+Run `python -m experiments.samples` for the chronological learning curves and measured fit and prediction times. The development assessment rows are identical at every training fraction.
