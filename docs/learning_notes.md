@@ -49,3 +49,15 @@ At each fraction take the earliest rows of the 8,988-row training block, keeping
 A tenfold increase in rows also changes the mix of states, signal drift, the latest observed time and the number of transitions. This curve measures how well accumulated history predicts a later block. It cannot isolate the effect of adding independent observations. Before proceeding, explain why adding more rows can move the training distribution farther away from the assessment distribution.
 
 RBF led at 10% (75.7% balanced accuracy) and the linear SVM led at 25% (75.3%). Every model scored lower at 100% than at 10%. The linear SVM lost the least between those endpoints, about 13.6 percentage points. RBF fit time rose from about 0.009 s to 0.75 s, while logistic fit time rose from about 0.009 s to 0.026 s. Intermediate values show why the endpoints alone give an incomplete picture.
+
+## 6. Measure temporal generalization
+
+The primary protocols use equal numbers of training and test rows. The random split is stratified (seed 42). The chronological split predicts the last fifth from the first four fifths. Kernel tuning uses a separate half-and-half split inside each training partition, stratified for random sampling and forward in time for blocked sampling. Each gap is also enforced at its inner validation boundary. All preprocessing is refit on the inner training rows and later on the outer training rows.
+
+For the gap experiments, discard the most recent 128 or 640 training rows. The corresponding no-gap controls discard the earliest 128 or 640 rows. Each pair thus has equal training size and identical test observations. The histories still contain different signal segments, and tuning can select different settings. The design measures sensitivity to the available history.
+
+To measure temporal proximity directly, assign each test row the label of the closest training timestamp. Break ties in favor of the earlier timestamp. This diagnostic uses no EEG values. On a forward test it predicts the final training label for the whole block. Before proceeding, explain why a successful timestamp-only rule would make a random-split EEG score difficult to interpret as evidence of generalization to a future recording.
+
+Of the random test rows, 96.46% are immediately adjacent to a training row. Copying the nearest training label gives 99.87% balanced accuracy. The chronological test contains 2,716 open and 280 closed observations. Its median distance to training is 1,498.5 rows, and the timestamp-only rule gives 50%.
+
+RBF balanced accuracy falls from 92.20% on the random test to 55.13% on the chronological test. Logistic regression changes from 61.80% to 58.99%. At a 640-row gap the polynomial SVM scores 43.57%, versus 51.65% for its equal-size no-gap control. At 128 rows logistic regression scores slightly higher with a gap. These comparisons support protocol sensitivity. The random and chronological tests contain different rows, and the few eye closures limit inference about other periods.

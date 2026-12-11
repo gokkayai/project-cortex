@@ -38,3 +38,5 @@ Run `python -m experiments.kernels` after the linear experiment to reproduce the
 Run `python -m experiments.features` to compare nested training-ranked and random channel subsets. Exact channel names, seeds, confusion counts, timings and scores are recorded in `results/features.csv`.
 
 Run `python -m experiments.samples` for the chronological learning curves and measured fit and prediction times. The development assessment rows are identical at every training fraction.
+
+Run `python -m experiments.temporal` for the final random, chronological and gap comparisons, including a timestamp-only diagnostic. Run `python -m unittest discover -s tests` for boundary and preprocessing checks.
